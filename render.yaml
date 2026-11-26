@@ -1,0 +1,36 @@
+# Render Blueprint: free-tier backend (Docker) + frontend (Docker).
+# MongoDB Atlas M0 and Groq free tier are configured as environment variables.
+# Secrets (sync: false) are prompted for in the Render dashboard and never stored here.
+services:
+  - type: web
+    name: vendor-risk-api
+    runtime: docker
+    plan: free
+    region: oregon
+    # Repo-root build context so the shared eval/ benchmark is included in the image.
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false          # Atlas SRV connection string
+      - key: GROQ_API_KEY
+        sync: false          # Groq free-tier key
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: SEED_DEMO_DATA
+        value: "true"        # seeds labeled demo vendors only when the vendors collection is empty
+      - key: ALLOWED_ORIGINS
+        sync: false          # e.g. https://vendor-risk-web.onrender.com
+
+  - type: web
+    name: vendor-risk-web
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false          # e.g. https://vendor-risk-api.onrender.com (passed as a Docker build arg)

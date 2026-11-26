@@ -1,0 +1,541 @@
+{
+  "metadata": {
+    "name": "Vendor risk-signal extraction benchmark",
+    "version": "1.0.0",
+    "synthetic": true,
+    "description": "SYNTHETIC, hand-written vendor risk records with hand-assigned ground-truth labels. Written to resemble heterogeneous third-party risk sources (news, filings, audit reports, incident logs, questionnaires, contract notes). Not real vendor data. Labels were assigned before the extractor was run on these records and were not changed afterwards.",
+    "authorship_caveat": "Authored by the same team that maintains the extractor, so it is a reproducible regression benchmark, not an independent accuracy estimate.",
+    "labeling_guidelines": {
+      "compliance": "Legal, regulatory, sanctions, litigation, privacy-law or contractual-compliance exposure.",
+      "financial": "Solvency, liquidity, revenue/margin deterioration, debt distress, bankruptcy, credit downgrade.",
+      "operational": "Service outages, delivery/supply disruption, security incidents, quality failures, capacity loss.",
+      "clean": "No current adverse event. Negated, resolved or positive mentions of risk terms are clean.",
+      "unit": "Each record is labeled with the set of categories present (multi-label, record level)."
+    },
+    "composition": {
+      "compliance_only": 14,
+      "financial_only": 12,
+      "operational_only": 12,
+      "multi_category": 10,
+      "clean_controls": 16,
+      "total": 64
+    }
+  },
+  "records": [
+    {
+      "id": "C01",
+      "source_type": "news",
+      "text": "The Federal Trade Commission opened an investigation into the vendor's handling of consumer data.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C02",
+      "source_type": "legal_notice",
+      "text": "A former customer filed a lawsuit alleging the vendor breached its data processing agreement.",
+      "expected_categories": [
+        "compliance"
+      ],
+      "note": "Breach of contract, not a security incident."
+    },
+    {
+      "id": "C03",
+      "source_type": "news",
+      "text": "European regulators imposed a 4.2 million euro penalty on the supplier for GDPR violations.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C04",
+      "source_type": "audit_report",
+      "text": "The internal audit identified repeated violations of the vendor's anti-bribery policy in its Brazil subsidiary.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C05",
+      "source_type": "news",
+      "text": "The company was fined by the state labor department for misclassifying contract workers.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C06",
+      "source_type": "questionnaire",
+      "text": "The vendor disclosed that it is currently subject to a regulatory inquiry by the SEC regarding its disclosure controls.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C07",
+      "source_type": "news",
+      "text": "Prosecutors charged two executives of the logistics provider with export-control offenses.",
+      "expected_categories": [
+        "compliance"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C08",
+      "source_type": "analyst_note",
+      "text": "The supplier appears on the OFAC sanctions list as of last month.",
+      "expected_categories": [
+        "compliance"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C09",
+      "source_type": "contract_note",
+      "text": "The vendor failed to deliver the SOC 2 Type II report required under the contract for the second consecutive year.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C10",
+      "source_type": "news",
+      "text": "A class-action suit accuses the payroll provider of violating wage and hour laws.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C11",
+      "source_type": "regulator_notice",
+      "text": "The data protection authority issued a formal reprimand after the vendor ignored subject access requests.",
+      "expected_categories": [
+        "compliance"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C12",
+      "source_type": "audit_report",
+      "text": "Auditors found the vendor is not compliant with PCI DSS requirement 3.4 on stored card data.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "C13",
+      "source_type": "news",
+      "text": "The staffing agency settled claims of Medicare billing fraud for 12 million dollars.",
+      "expected_categories": [
+        "compliance"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C14",
+      "source_type": "legal_notice",
+      "text": "The vendor was sued by a competitor for patent infringement over its routing software.",
+      "expected_categories": [
+        "compliance"
+      ]
+    },
+    {
+      "id": "F01",
+      "source_type": "financial_filing",
+      "text": "Quarterly revenue fell 31% year over year as two major customers terminated their contracts.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F02",
+      "source_type": "news",
+      "text": "The supplier filed for Chapter 11 bankruptcy protection on Friday.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F03",
+      "source_type": "analyst_note",
+      "text": "Moody's downgraded the vendor's credit rating to Caa1, citing weak liquidity.",
+      "expected_categories": [
+        "financial"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F04",
+      "source_type": "financial_filing",
+      "text": "The company reported a net loss of 48 million dollars and warned of substantial doubt about its ability to continue as a going concern.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F05",
+      "source_type": "financial_filing",
+      "text": "Total debt has risen to six times EBITDA following the leveraged buyout.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F06",
+      "source_type": "news",
+      "text": "The contractor missed an interest payment on its senior notes.",
+      "expected_categories": [
+        "financial"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F07",
+      "source_type": "analyst_note",
+      "text": "Gross margin compressed from 38% to 22% over the past four quarters.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F08",
+      "source_type": "questionnaire",
+      "text": "The vendor confirmed that its largest investor has withdrawn further funding commitments.",
+      "expected_categories": [
+        "financial"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F09",
+      "source_type": "news",
+      "text": "Creditors have petitioned the court to liquidate the packaging supplier.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F10",
+      "source_type": "financial_filing",
+      "text": "Cash reserves dropped below three months of operating expenses.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "F11",
+      "source_type": "news",
+      "text": "Sales collapsed in the second half, and the vendor has drawn down its entire revolving credit facility.",
+      "expected_categories": [
+        "financial"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F12",
+      "source_type": "analyst_note",
+      "text": "Customer concentration is high, with one client accounting for 70% of revenue.",
+      "expected_categories": [
+        "financial"
+      ]
+    },
+    {
+      "id": "O01",
+      "source_type": "incident_log",
+      "text": "A six-hour outage of the payments API caused failed card transactions for EU merchants.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O02",
+      "source_type": "incident_log",
+      "text": "Ransomware encrypted the vendor's file servers and halted order processing for three days.",
+      "expected_categories": [
+        "operational"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O03",
+      "source_type": "operations_report",
+      "text": "Customs delays at the Rotterdam hub pushed shipments back by two weeks.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O04",
+      "source_type": "incident_log",
+      "text": "The provider suffered a cyberattack that disabled its customer support portal for a day.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O05",
+      "source_type": "quality_report",
+      "text": "A firmware defect caused intermittent failures in 12% of the deployed sensors.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O06",
+      "source_type": "incident_log",
+      "text": "Unplanned downtime at the primary data center lasted 14 hours.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O07",
+      "source_type": "news",
+      "text": "A fire at the sole manufacturing plant has disrupted production of replacement parts.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O08",
+      "source_type": "news",
+      "text": "The carrier's drivers went on strike, stopping deliveries across the Midwest.",
+      "expected_categories": [
+        "operational"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O09",
+      "source_type": "questionnaire",
+      "text": "The vendor reported two security incidents in the last quarter, both involving phishing.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O10",
+      "source_type": "incident_log",
+      "text": "Hackers gained access to the build pipeline and inserted malicious code into a software update.",
+      "expected_categories": [
+        "operational"
+      ]
+    },
+    {
+      "id": "O11",
+      "source_type": "operations_report",
+      "text": "Ticket resolution times have tripled since the vendor lost its senior support engineers.",
+      "expected_categories": [
+        "operational"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O12",
+      "source_type": "sla_report",
+      "text": "The vendor missed its 99.9% availability SLA in four of the last six months.",
+      "expected_categories": [
+        "operational"
+      ],
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "M01",
+      "source_type": "news",
+      "text": "Following the data breach, the state attorney general opened an investigation and customers reported service disruption.",
+      "expected_categories": [
+        "compliance",
+        "operational"
+      ]
+    },
+    {
+      "id": "M02",
+      "source_type": "news",
+      "text": "The vendor was fined 2 million dollars for safety violations, and the penalty pushed it to a quarterly loss.",
+      "expected_categories": [
+        "compliance",
+        "financial"
+      ]
+    },
+    {
+      "id": "M03",
+      "source_type": "analyst_note",
+      "text": "Revenue declined 18% after a prolonged outage drove customers to competitors.",
+      "expected_categories": [
+        "financial",
+        "operational"
+      ]
+    },
+    {
+      "id": "M04",
+      "source_type": "risk_committee_note",
+      "text": "A regulatory investigation, mounting debt and repeated delivery delays have prompted us to escalate this vendor.",
+      "expected_categories": [
+        "compliance",
+        "financial",
+        "operational"
+      ]
+    },
+    {
+      "id": "M05",
+      "source_type": "news",
+      "text": "The supplier is being sued by former employees, and its lenders have declared a covenant default.",
+      "expected_categories": [
+        "compliance",
+        "financial"
+      ]
+    },
+    {
+      "id": "M06",
+      "source_type": "incident_log",
+      "text": "A ransomware attack disrupted operations for a week, and the company now faces a regulatory penalty for late breach notification.",
+      "expected_categories": [
+        "compliance",
+        "operational"
+      ]
+    },
+    {
+      "id": "M07",
+      "source_type": "financial_filing",
+      "text": "Bankruptcy filings show the vendor cannot pay its subcontractors, and deliveries have stopped.",
+      "expected_categories": [
+        "financial",
+        "operational"
+      ]
+    },
+    {
+      "id": "M08",
+      "source_type": "audit_report",
+      "text": "The audit found sanctions-screening failures, and the resulting fine wiped out the year's profit.",
+      "expected_categories": [
+        "compliance",
+        "financial"
+      ]
+    },
+    {
+      "id": "M09",
+      "source_type": "incident_log",
+      "text": "Hackers caused a nine-hour outage, and the regulator has since opened an inquiry.",
+      "expected_categories": [
+        "compliance",
+        "operational"
+      ]
+    },
+    {
+      "id": "M10",
+      "source_type": "analyst_note",
+      "text": "The company's debt was downgraded after a factory incident halted production.",
+      "expected_categories": [
+        "financial",
+        "operational"
+      ]
+    },
+    {
+      "id": "N01",
+      "source_type": "vendor_review",
+      "text": "Quarterly review completed. All deliveries arrived on schedule and every invoice matched its purchase order.",
+      "expected_categories": []
+    },
+    {
+      "id": "N02",
+      "source_type": "audit_report",
+      "text": "The annual SOC 2 Type II audit was completed with no exceptions.",
+      "expected_categories": [],
+      "note": "Hard negative: lexicon term 'audit' in a clean result."
+    },
+    {
+      "id": "N03",
+      "source_type": "release_note",
+      "text": "The new software update deployed successfully with no downtime.",
+      "expected_categories": [],
+      "note": "Hard negative: negated 'downtime'."
+    },
+    {
+      "id": "N04",
+      "source_type": "sla_report",
+      "text": "No outages, incidents, or security events were reported during the contract year.",
+      "expected_categories": [],
+      "note": "Hard negative: negated risk terms."
+    },
+    {
+      "id": "N05",
+      "source_type": "audit_report",
+      "text": "The vendor renewed its ISO 27001 certification and passed the surveillance audit.",
+      "expected_categories": [],
+      "note": "Hard negative: 'audit'."
+    },
+    {
+      "id": "N06",
+      "source_type": "financial_filing",
+      "text": "Revenue grew 12% year over year and margins remained stable.",
+      "expected_categories": [],
+      "note": "Hard negative: positive use of 'revenue'/'margin'."
+    },
+    {
+      "id": "N07",
+      "source_type": "account_note",
+      "text": "Everything is fine with the onboarding, and the account team is responsive.",
+      "expected_categories": [],
+      "note": "Hard negative: colloquial 'fine'."
+    },
+    {
+      "id": "N08",
+      "source_type": "news",
+      "text": "The supplier opened a second warehouse in Ohio to expand capacity.",
+      "expected_categories": []
+    },
+    {
+      "id": "N09",
+      "source_type": "questionnaire",
+      "text": "The vendor's compliance team completed GDPR training for all staff.",
+      "expected_categories": [],
+      "note": "Hard negative: 'compliance' as a team name."
+    },
+    {
+      "id": "N10",
+      "source_type": "account_note",
+      "text": "Customer satisfaction scores improved for the third straight quarter.",
+      "expected_categories": []
+    },
+    {
+      "id": "N11",
+      "source_type": "financial_filing",
+      "text": "The company paid down 20 million dollars of debt ahead of schedule.",
+      "expected_categories": [],
+      "note": "Hard negative: positive use of 'debt'."
+    },
+    {
+      "id": "N12",
+      "source_type": "bcp_report",
+      "text": "Disaster recovery testing was successful, with failover completing in under five minutes.",
+      "expected_categories": []
+    },
+    {
+      "id": "N13",
+      "source_type": "contract_note",
+      "text": "The contract was signed and the vendor will begin services on March 1.",
+      "expected_categories": []
+    },
+    {
+      "id": "N14",
+      "source_type": "legal_notice",
+      "text": "No regulatory actions or lawsuits are pending against the vendor.",
+      "expected_categories": [],
+      "note": "Hard negative: negated 'regulatory'/'lawsuit'."
+    },
+    {
+      "id": "N15",
+      "source_type": "financial_filing",
+      "text": "The vendor reported record profit and holds no long-term debt.",
+      "expected_categories": [],
+      "note": "Hard negative: negated 'debt'."
+    },
+    {
+      "id": "N16",
+      "source_type": "bcp_report",
+      "text": "The incident response plan was reviewed and updated during the annual tabletop exercise.",
+      "expected_categories": [],
+      "note": "Hard negative: 'incident' as a plan name."
+    }
+  ]
+}

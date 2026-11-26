@@ -1,0 +1,608 @@
+{
+  "true_positives": 35,
+  "false_positives": 13,
+  "false_negatives": 24,
+  "precision": 0.7292,
+  "recall": 0.5932,
+  "f1_score": 0.6542,
+  "micro": {
+    "true_positives": 35,
+    "false_positives": 13,
+    "false_negatives": 24,
+    "precision": 0.7292,
+    "recall": 0.5932,
+    "f1_score": 0.6542
+  },
+  "macro": {
+    "precision": 0.7325,
+    "recall": 0.594,
+    "f1_score": 0.655
+  },
+  "per_category": {
+    "compliance": {
+      "true_positives": 12,
+      "false_positives": 5,
+      "false_negatives": 9,
+      "true_negatives": 38,
+      "support": 21,
+      "precision": 0.7059,
+      "recall": 0.5714,
+      "f1_score": 0.6316
+    },
+    "financial": {
+      "true_positives": 11,
+      "false_positives": 3,
+      "false_negatives": 8,
+      "true_negatives": 42,
+      "support": 19,
+      "precision": 0.7857,
+      "recall": 0.5789,
+      "f1_score": 0.6667
+    },
+    "operational": {
+      "true_positives": 12,
+      "false_positives": 5,
+      "false_negatives": 7,
+      "true_negatives": 40,
+      "support": 19,
+      "precision": 0.7059,
+      "recall": 0.6316,
+      "f1_score": 0.6667
+    }
+  },
+  "record_level": {
+    "records": 64,
+    "exact_match_accuracy": 0.4531,
+    "clean_controls": 16,
+    "clean_controls_with_false_alarm": 11,
+    "clean_false_alarm_rate": 0.6875
+  },
+  "errors": [
+    {
+      "id": "C02",
+      "text": "A former customer filed a lawsuit alleging the vendor breached its data processing agreement.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [
+        "compliance",
+        "operational"
+      ],
+      "false_positive_categories": [
+        "operational"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "lawsuit",
+        "operational": "breach"
+      },
+      "note": "Breach of contract, not a security incident."
+    },
+    {
+      "id": "C05",
+      "text": "The company was fined by the state labor department for misclassifying contract workers.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "C07",
+      "text": "Prosecutors charged two executives of the logistics provider with export-control offenses.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C08",
+      "text": "The supplier appears on the OFAC sanctions list as of last month.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C09",
+      "text": "The vendor failed to deliver the SOC 2 Type II report required under the contract for the second consecutive year.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "C10",
+      "text": "A class-action suit accuses the payroll provider of violating wage and hour laws.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "C11",
+      "text": "The data protection authority issued a formal reprimand after the vendor ignored subject access requests.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "C12",
+      "text": "Auditors found the vendor is not compliant with PCI DSS requirement 3.4 on stored card data.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "C13",
+      "text": "The staffing agency settled claims of Medicare billing fraud for 12 million dollars.",
+      "expected": [
+        "compliance"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F02",
+      "text": "The supplier filed for Chapter 11 bankruptcy protection on Friday.",
+      "expected": [
+        "financial"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "F03",
+      "text": "Moody's downgraded the vendor's credit rating to Caa1, citing weak liquidity.",
+      "expected": [
+        "financial"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F06",
+      "text": "The contractor missed an interest payment on its senior notes.",
+      "expected": [
+        "financial"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F08",
+      "text": "The vendor confirmed that its largest investor has withdrawn further funding commitments.",
+      "expected": [
+        "financial"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "F11",
+      "text": "Sales collapsed in the second half, and the vendor has drawn down its entire revolving credit facility.",
+      "expected": [
+        "financial"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O02",
+      "text": "Ransomware encrypted the vendor's file servers and halted order processing for three days.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O07",
+      "text": "A fire at the sole manufacturing plant has disrupted production of replacement parts.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "O08",
+      "text": "The carrier's drivers went on strike, stopping deliveries across the Midwest.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O10",
+      "text": "Hackers gained access to the build pipeline and inserted malicious code into a software update.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "O11",
+      "text": "Ticket resolution times have tripled since the vendor lost its senior support engineers.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "O12",
+      "text": "The vendor missed its 99.9% availability SLA in four of the last six months.",
+      "expected": [
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": "Paraphrase without lexicon terms."
+    },
+    {
+      "id": "M05",
+      "text": "The supplier is being sued by former employees, and its lenders have declared a covenant default.",
+      "expected": [
+        "compliance",
+        "financial"
+      ],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {
+        "compliance": "sue"
+      },
+      "note": null
+    },
+    {
+      "id": "M07",
+      "text": "Bankruptcy filings show the vendor cannot pay its subcontractors, and deliveries have stopped.",
+      "expected": [
+        "financial",
+        "operational"
+      ],
+      "predicted": [],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "financial",
+        "operational"
+      ],
+      "matched_keywords": {},
+      "note": null
+    },
+    {
+      "id": "M08",
+      "text": "The audit found sanctions-screening failures, and the resulting fine wiped out the year's profit.",
+      "expected": [
+        "compliance",
+        "financial"
+      ],
+      "predicted": [
+        "compliance",
+        "operational"
+      ],
+      "false_positive_categories": [
+        "operational"
+      ],
+      "false_negative_categories": [
+        "financial"
+      ],
+      "matched_keywords": {
+        "compliance": "fine",
+        "operational": "failure"
+      },
+      "note": null
+    },
+    {
+      "id": "M09",
+      "text": "Hackers caused a nine-hour outage, and the regulator has since opened an inquiry.",
+      "expected": [
+        "compliance",
+        "operational"
+      ],
+      "predicted": [
+        "operational"
+      ],
+      "false_positive_categories": [],
+      "false_negative_categories": [
+        "compliance"
+      ],
+      "matched_keywords": {
+        "operational": "outage"
+      },
+      "note": null
+    },
+    {
+      "id": "N02",
+      "text": "The annual SOC 2 Type II audit was completed with no exceptions.",
+      "expected": [],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [
+        "compliance"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "audit"
+      },
+      "note": "Hard negative: lexicon term 'audit' in a clean result."
+    },
+    {
+      "id": "N03",
+      "text": "The new software update deployed successfully with no downtime.",
+      "expected": [],
+      "predicted": [
+        "operational"
+      ],
+      "false_positive_categories": [
+        "operational"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "operational": "downtime"
+      },
+      "note": "Hard negative: negated 'downtime'."
+    },
+    {
+      "id": "N04",
+      "text": "No outages, incidents, or security events were reported during the contract year.",
+      "expected": [],
+      "predicted": [
+        "operational"
+      ],
+      "false_positive_categories": [
+        "operational"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "operational": "outage"
+      },
+      "note": "Hard negative: negated risk terms."
+    },
+    {
+      "id": "N05",
+      "text": "The vendor renewed its ISO 27001 certification and passed the surveillance audit.",
+      "expected": [],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [
+        "compliance"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "audit"
+      },
+      "note": "Hard negative: 'audit'."
+    },
+    {
+      "id": "N06",
+      "text": "Revenue grew 12% year over year and margins remained stable.",
+      "expected": [],
+      "predicted": [
+        "financial"
+      ],
+      "false_positive_categories": [
+        "financial"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "financial": "revenue"
+      },
+      "note": "Hard negative: positive use of 'revenue'/'margin'."
+    },
+    {
+      "id": "N07",
+      "text": "Everything is fine with the onboarding, and the account team is responsive.",
+      "expected": [],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [
+        "compliance"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "fine"
+      },
+      "note": "Hard negative: colloquial 'fine'."
+    },
+    {
+      "id": "N09",
+      "text": "The vendor's compliance team completed GDPR training for all staff.",
+      "expected": [],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [
+        "compliance"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "compliance"
+      },
+      "note": "Hard negative: 'compliance' as a team name."
+    },
+    {
+      "id": "N11",
+      "text": "The company paid down 20 million dollars of debt ahead of schedule.",
+      "expected": [],
+      "predicted": [
+        "financial"
+      ],
+      "false_positive_categories": [
+        "financial"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "financial": "debt"
+      },
+      "note": "Hard negative: positive use of 'debt'."
+    },
+    {
+      "id": "N14",
+      "text": "No regulatory actions or lawsuits are pending against the vendor.",
+      "expected": [],
+      "predicted": [
+        "compliance"
+      ],
+      "false_positive_categories": [
+        "compliance"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "compliance": "regulatory"
+      },
+      "note": "Hard negative: negated 'regulatory'/'lawsuit'."
+    },
+    {
+      "id": "N15",
+      "text": "The vendor reported record profit and holds no long-term debt.",
+      "expected": [],
+      "predicted": [
+        "financial"
+      ],
+      "false_positive_categories": [
+        "financial"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "financial": "debt"
+      },
+      "note": "Hard negative: negated 'debt'."
+    },
+    {
+      "id": "N16",
+      "text": "The incident response plan was reviewed and updated during the annual tabletop exercise.",
+      "expected": [],
+      "predicted": [
+        "operational"
+      ],
+      "false_positive_categories": [
+        "operational"
+      ],
+      "false_negative_categories": [],
+      "matched_keywords": {
+        "operational": "incident"
+      },
+      "note": "Hard negative: 'incident' as a plan name."
+    }
+  ],
+  "dataset_name": "Vendor risk-signal extraction benchmark",
+  "dataset_version": "1.0.0",
+  "dataset_size": 64,
+  "dataset_type": "synthetic",
+  "dataset_label": "Synthetic benchmark: hand-labeled records written to resemble vendor risk sources. Used only to measure extraction effectiveness. Not vendor data.",
+  "extractor_version": "spacy-lemma-lexicon/1.0 (core_web_sm 3.8.0)",
+  "generated_at": "2026-11-26T16:21:28+00:00"
+}

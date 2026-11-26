@@ -1,0 +1,11 @@
+# Root build context is used by backend/Dockerfile. The frontend builds from ./frontend.
+frontend/
+.git/
+.idea/
+.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+.env
+.env.*
+eval/results.json
