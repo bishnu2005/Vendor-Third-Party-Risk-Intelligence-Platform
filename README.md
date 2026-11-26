@@ -5,8 +5,7 @@ risk signals with **spaCy**, and scores vendors with a **transparent, determinis
 LLM** (Groq free tier) then explains the finished result. It never calculates or changes the score. Without an LLM
 key, a deterministic template explanation is used instead.
 
-> **Live demo:** Web: `https://<your-web-service>.onrender.com` · API docs: `https://<your-api-service>.onrender.com/docs`
-> *(placeholders: fill in after deploying; see [Deploy](#deploy-for-free-render--mongodb-atlas-m0--groq))*
+
 
 For the full design rationale, file atlas, scoring math and honest limitations, see
 **[ENGINEERING_DEEP_DIVE.md](ENGINEERING_DEEP_DIVE.md)**.
